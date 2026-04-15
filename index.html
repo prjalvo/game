@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rede Verde | Gamificação</title>
+    <style>
+      :root{
+        --bg:#07110b; --card:#0d1d14; --card2:#12261a; --line:#214432; --soft:#9cbba8;
+        --text:#f4f8f5; --green:#46d16d; --green2:#1da84f; --gold:#f4c95d; --danger:#ff827a;
+      }
+      *{box-sizing:border-box}
+      body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:
+        radial-gradient(circle at top left, rgba(70,209,109,.18), transparent 24%),
+        radial-gradient(circle at top right, rgba(244,201,93,.10), transparent 18%),
+        linear-gradient(180deg,#050b07 0%,#09140d 100%); color:var(--text)}
+      a{color:inherit}
+      button,input,select,textarea{font:inherit}
+      .container{max-width:1400px;margin:0 auto;padding:24px}
+      .grid{display:grid;gap:16px}
+      .card{background:linear-gradient(180deg,rgba(18,38,26,.95),rgba(10,23,16,.95)); border:1px solid rgba(70,209,109,.12); border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,.25)}
+      .card-inner{padding:20px}
+      .muted{color:#a9b9af}
+      .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(70,209,109,.15);border-radius:999px;background:rgba(70,209,109,.06);color:#d4f4de}
+      .kpi{padding:18px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+      .kpi h3{margin:0 0 10px;font-size:13px;font-weight:600;color:#bcd0c1}
+      .kpi strong{font-size:32px}
+      .btn{border:none;border-radius:14px;padding:12px 16px;cursor:pointer;transition:.2s;background:#183624;color:white}
+      .btn:hover{transform:translateY(-1px)}
+      .btn-primary{background:linear-gradient(135deg,var(--green2),var(--green)); color:#041008; font-weight:700}
+      .btn-ghost{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08)}
+      .btn-gold{background:linear-gradient(135deg,#c78d14,#f4c95d); color:#281700; font-weight:700}
+      .topbar{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+      .brand{display:flex;gap:16px;align-items:center}
+      .brand-mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#123e25,#46d16d);display:grid;place-items:center;font-size:28px;font-weight:800;color:#041008}
+      .tabs{display:flex;flex-wrap:wrap;gap:10px}
+      .tab{padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);cursor:pointer;color:#dce9de}
+      .tab.active{background:rgba(70,209,109,.18);border-color:rgba(70,209,109,.35);color:#f8fff9}
+      .two-col{display:grid;grid-template-columns:1.4fr .9fr;gap:16px}
+      .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .table-wrap{overflow:auto}
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;font-size:14px}
+      th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9db6a6}
+      tr:hover td{background:rgba(255,255,255,.015)}
+      .leaderboard-row{display:grid;grid-template-columns:60px 1fr 120px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+      .rank{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.03);display:grid;place-items:center;font-weight:800}
+      .progress{height:10px;background:rgba(255,255,255,.05);border-radius:999px;overflow:hidden}
+      .progress > span{display:block;height:100%;background:linear-gradient(90deg,#46d16d,#f4c95d);border-radius:999px}
+      .hero{display:grid;grid-template-columns:1.3fr .9fr;gap:16px;align-items:stretch}
+      .hero-title{font-size:44px;line-height:1.05;margin:0 0 10px}
+      .small{font-size:12px}
+      .tag{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(244,201,93,.10);border:1px solid rgba(244,201,93,.20);color:#f8d988;font-size:12px;font-weight:700}
+      .empty{padding:30px;border:1px dashed rgba(255,255,255,.12);border-radius:18px;color:#9fb3a5;text-align:center}
+      .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+      .score-item{padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+      .score-item input{width:100%;margin-top:8px;background:#08110c;color:white;border:1px solid #234632;border-radius:12px;padding:10px}
+      .login-box{max-width:430px;margin:50px auto}
+      .input,.select,.textarea{width:100%;background:#07110b;color:white;border:1px solid #274a37;border-radius:14px;padding:12px 14px}
+      .section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+      .section-title h2{margin:0;font-size:20px}
+      @media (max-width: 1100px){
+        .two-col,.hero,.three-col{grid-template-columns:1fr}
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
